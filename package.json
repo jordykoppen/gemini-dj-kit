@@ -1,0 +1,33 @@
+{
+  "name": "gemini-dj-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gemini Decision 2 AI DJ: by-ear transition judging, mix planning with a DSP fallback, clip extraction and an offline transition renderer.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./gd2": "./src/gd2/index.ts",
+    "./plan": "./src/plan/index.ts",
+    "./audio": "./src/audio/index.ts",
+    "./render": "./src/render/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.2"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordykoppen/gemini-dj-kit.git"
+  }
+}
