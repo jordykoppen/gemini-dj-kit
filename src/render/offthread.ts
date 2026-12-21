@@ -23,6 +23,12 @@ interface Pending {
 /** The DSP itself threw: inline would throw too, so surface it. */
 class RenderError extends Error {}
 
+// ref()/unref() are Bun extensions; hosts whose tsconfig pulls in the DOM
+// `Worker` type don't see them, so call them structurally.
+type Refable = { ref?: () => void; unref?: () => void };
+const unref = (w: Worker) => (w as unknown as Refable).unref?.();
+const ref = (w: Worker) => (w as unknown as Refable).ref?.();
+
 let shared: { worker: Worker; pending: Map<number, Pending> } | null = null;
 let nextId = 1;
 
@@ -52,14 +58,14 @@ function pool(): { worker: Worker; pending: Map<number, Pending> } {
     if (!p) return;
     pending.delete(e.data.id);
     clearTimeout(p.timer);
-    if (pending.size === 0) worker.unref();
+    if (pending.size === 0) unref(worker);
     if ("pcm" in e.data) p.resolve(e.data.pcm);
     else p.reject(new RenderError(e.data.error));
   };
   worker.onerror = (e) => {
     if (shared === s) drop(new Error(`render worker: ${e.message}`));
   };
-  worker.unref();
+  unref(worker);
   shared = s;
   return s;
 }
@@ -91,7 +97,7 @@ export async function renderTransitionPcmOffThread(
         if (shared === s) drop(new Error(`render worker timed out after ${timeoutMs}ms`));
       }, timeoutMs);
       s.pending.set(id, { resolve, reject, timer });
-      s.worker.ref();
+      ref(s.worker);
       const job: RenderJob = {
         id,
         plan: { ...plan },
