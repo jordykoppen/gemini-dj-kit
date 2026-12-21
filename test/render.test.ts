@@ -8,7 +8,7 @@ import {
   type RenderablePlan,
   renderTransitionPcm,
   transitionSchedule,
-} from "../src/index.ts";
+} from "../src/index.js";
 
 const SR = 8000;
 

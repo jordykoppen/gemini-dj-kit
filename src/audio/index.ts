@@ -1,2 +1,2 @@
-export * from "./ffmpeg.ts";
-export * from "./clips.ts";
+export * from "./ffmpeg.js";
+export * from "./clips.js";

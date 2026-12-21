@@ -14,7 +14,7 @@ import type {
   OutroMixScores,
   OutroMixStartBucket,
   TransitionStyle,
-} from "../gd2/types.ts";
+} from "../gd2/types.js";
 import {
   camelotDistance,
   clampNumber,
@@ -23,9 +23,9 @@ import {
   getEffectiveBpmDiffRatio,
   roundTo,
   sanitizeDjNote,
-} from "./math.ts";
-import type { DjTrack, MixPlan, SeamScores } from "./types.ts";
-import { analyzeWaveformEdge, type WaveformEdgeSummary } from "./waveform.ts";
+} from "./math.js";
+import type { DjTrack, MixPlan, SeamScores } from "./types.js";
+import { analyzeWaveformEdge, type WaveformEdgeSummary } from "./waveform.js";
 
 export const OUTRO_MIX_START_OFFSET_SEC: Record<OutroMixStartBucket, number> = {
   last_4s: 4,

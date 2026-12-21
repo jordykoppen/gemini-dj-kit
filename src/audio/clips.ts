@@ -6,7 +6,7 @@
 import { mkdir, rename, unlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { probeDurationSec, resolveFfmpegBin, spawnCapture } from "./ffmpeg.ts";
+import { probeDurationSec, resolveFfmpegBin, spawnCapture } from "./ffmpeg.js";
 
 export interface AudioClip {
   base64: string;

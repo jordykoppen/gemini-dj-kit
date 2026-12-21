@@ -1,3 +1,4 @@
-export * from "./dsp.ts";
-export * from "./transition.ts";
-export * from "./io.ts";
+export * from "./dsp.js";
+export * from "./transition.js";
+export * from "./io.js";
+export { renderTransitionPcmOffThread, stopRenderWorker } from "./offthread.js";

@@ -15,7 +15,7 @@ import {
   AUDIO_TOKENS_PER_SECOND,
   estimateQuestionsTokens,
   estimateTextTokens,
-} from "./pricing.ts";
+} from "./pricing.js";
 import type {
   DecisionAnswer,
   DecisionInputContent,
@@ -37,7 +37,7 @@ import type {
   TransitionScores,
   TransitionStyle,
   TransitionTrackMeta,
-} from "./types.ts";
+} from "./types.js";
 
 /** A fully-built Decision 2 call, transport-agnostic. */
 export interface Gd2Request {

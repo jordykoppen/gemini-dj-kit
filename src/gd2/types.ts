@@ -83,6 +83,8 @@ export interface CreateDecisionRequest {
   model: string;
   input: DecisionInputContent[];
   questions: Record<string, DecisionQuestion>;
+  /** Per-request API version. Decisions is a `v1beta` API. */
+  api_version?: string;
 }
 
 export interface CreateDecisionResponse {

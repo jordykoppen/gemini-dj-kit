@@ -15,7 +15,7 @@ import {
   hasFfmpeg,
   renderTransition,
   resolveFfmpegBin,
-} from "../src/index.ts";
+} from "../src/index.js";
 
 const enabled = hasFfmpeg();
 let dir = "";

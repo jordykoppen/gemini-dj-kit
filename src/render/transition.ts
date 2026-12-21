@@ -12,9 +12,9 @@
  * average of each deck's ramp (applied while decoding), not a continuous ramp.
  * Over a <= 10s blend within ±5% that's inaudible in practice.
  */
-import type { MixStyle } from "../gd2/types.ts";
-import type { MixPlanCore } from "../plan/types.ts";
-import { Biquad, clamp, HallReverb, logSweep, smoothstep } from "./dsp.ts";
+import type { MixStyle } from "../gd2/types.js";
+import type { MixPlanCore } from "../plan/types.js";
+import { Biquad, clamp, HallReverb, logSweep, smoothstep } from "./dsp.js";
 
 export const STEREO = 2;
 

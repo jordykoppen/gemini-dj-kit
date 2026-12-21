@@ -1,4 +1,4 @@
-import type { MixStyle } from "../gd2/types.ts";
+import type { MixStyle } from "../gd2/types.js";
 
 /**
  * What the planner needs to know about a track. Everything but `id` and

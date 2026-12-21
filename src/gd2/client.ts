@@ -15,8 +15,8 @@ import {
   parseOutroMixAnswers,
   parseTransitionAnswers,
   trivialListwisePick,
-} from "./judges.ts";
-import { DECISION_MODEL, decisionCostUsd } from "./pricing.ts";
+} from "./judges.js";
+import { DECISION_MODEL, decisionCostUsd } from "./pricing.js";
 import type {
   DecisionAnswer,
   DecisionQuestion,
@@ -30,7 +30,7 @@ import type {
   OutroMixJudgment,
   PickNextTrackListwiseParams,
   TransitionJudgment,
-} from "./types.ts";
+} from "./types.js";
 
 export class DecisionBlockedError extends Error {
   readonly blockReason: string;
@@ -69,6 +69,12 @@ export interface DjDecisionClientOptions {
   sdk: DecisionsSdk;
   /** Defaults to `gemini-decision-2`. */
   model?: string;
+  /**
+   * Sent as `api_version` on every request (default `v1beta`, where the
+   * Decisions API lives), so a `GoogleGenAI` built without
+   * `apiVersion: "v1beta"` still works. Pass `null` to send none.
+   */
+  apiVersion?: string | null;
   /** USD per 1M input tokens, for cost reporting (default $0.10). */
   usdPerMillionInput?: number;
   retry?: Gd2RetryOptions;
@@ -145,6 +151,7 @@ export function encodeQuestionKeys(questions: Record<string, DecisionQuestion>):
 
 export class DjDecisionClient {
   readonly model: string;
+  private readonly apiVersion: string | null;
   private readonly sdk: DecisionsSdk;
   private readonly usdPerMillion: number | undefined;
   private readonly retry: Required<Gd2RetryOptions>;
@@ -154,6 +161,7 @@ export class DjDecisionClient {
   constructor(options: DjDecisionClientOptions) {
     this.sdk = options.sdk;
     this.model = options.model ?? DECISION_MODEL;
+    this.apiVersion = options.apiVersion === undefined ? "v1beta" : options.apiVersion;
     this.usdPerMillion = options.usdPerMillionInput;
     this.retry = {
       maxRetries: Math.max(0, options.retry?.maxRetries ?? 2),
@@ -180,6 +188,7 @@ export class DjDecisionClient {
           model: this.model,
           input: request.input,
           questions: wire,
+          ...(this.apiVersion ? { api_version: this.apiVersion } : {}),
         });
         break;
       } catch (err) {

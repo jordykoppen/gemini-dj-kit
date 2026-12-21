@@ -1,4 +1,4 @@
-import { roundTo } from "./math.ts";
+import { roundTo } from "./math.js";
 
 export interface WaveformEdgeSummary {
   /** RMS of the normalized peaks in the edge window. */

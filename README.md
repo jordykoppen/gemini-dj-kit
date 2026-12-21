@@ -10,7 +10,8 @@ render the transition to PCM.
 
 - **Cost**: about $0.0002 per transition (60s of audio at 32 tokens/s, $0.10 per 1M tokens, no output tokens).
 - **Latency**: under a second.
-- **Runtime dependencies**: none. You bring a `GoogleGenAI` instance, and ffmpeg must be on PATH.
+- **Runtime dependencies**: none. You bring a `GoogleGenAI` instance; ffmpeg and ffprobe must be on PATH (or set `DJKIT_FFMPEG` / `DJKIT_FFPROBE`).
+- **Runtime**: Bun. The package ships TypeScript source (ESM, `.js` import specifiers), so it type-checks under TypeScript 5.8+ and 7 with `moduleResolution: "bundler"`, with no extra compiler flags.
 
 | Module | What it does |
 |---|---|
@@ -45,6 +46,12 @@ const { pcm, sampleRate, schedule } = await renderTransition({ plan, fromPath: a
 const ogg = await encodePcm(pcm, sampleRate, "ogg-opus"); // 48 kHz Ogg/Opus, which Discord plays directly
 // Play A up to schedule.playAUntilSec, then the transition, then B from schedule.resumeToAtSec.
 ```
+
+Every planner takes `{ timeoutMs, signal }` (or a default `timeoutMs` on `createGeminiDj`). If Decision 2 (clip extraction included) misses the deadline or is aborted, you get the DSP plan with a `fallbackReason`, never an exception.
+
+`renderTransition` runs the DSP (~50–100 ms of CPU per 10 s blend) on a shared Bun Worker by default, so a real-time audio clock on your thread doesn't stall. Pass `thread: "inline"` to opt out. If the worker can't start, it renders inline.
+
+`DjDecisionClient` sends `api_version: "v1beta"` on every request by default (where the Decisions API lives), so a plain `new GoogleGenAI({ apiKey })` works. Pass `apiVersion: null` to omit it.
 
 Other entry points:
 - `dj.planLiveMix(a, b, currentTimeSec)`: mixes out mid-song, for when the listener presses Next.

@@ -13,7 +13,7 @@ import {
   parseOutroMixAnswers,
   parseLiveMixAnswers,
   parseTransitionAnswers,
-} from "../src/index.ts";
+} from "../src/index.js";
 
 const noul = (p: number, confidence = 0.8): DecisionAnswer => ({ type: "noul", noul: p, confidence });
 const choice = (c: string, probs: Record<string, number> = { [c]: 0.9 }): DecisionAnswer => ({

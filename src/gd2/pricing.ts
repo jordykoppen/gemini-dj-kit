@@ -1,4 +1,4 @@
-import type { DecisionQuestion } from "./types.ts";
+import type { DecisionQuestion } from "./types.js";
 
 /**
  * Decision 2 bills every input modality at $0.10 / 1M tokens and output at $0.

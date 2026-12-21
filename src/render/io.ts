@@ -2,7 +2,8 @@
  * ffmpeg decode/encode around the pure renderer, plus the file-level
  * `renderTransition` most hosts call.
  */
-import { resolveFfmpegBin, spawnCapture } from "../audio/ffmpeg.ts";
+import { resolveFfmpegBin, spawnCapture } from "../audio/ffmpeg.js";
+import { renderTransitionPcmOffThread } from "./offthread.js";
 import {
   deckRates,
   type RenderablePlan,
@@ -10,7 +11,7 @@ import {
   STEREO,
   type TransitionSchedule,
   transitionSchedule,
-} from "./transition.ts";
+} from "./transition.js";
 
 export const DEFAULT_SAMPLE_RATE = 48_000;
 
@@ -86,6 +87,12 @@ export async function renderTransition(params: {
   sampleRate?: number;
   gainA?: number;
   gainB?: number;
+  /**
+   * `worker` (default) runs the DSP (~50-100 ms of CPU per 10 s blend) on a
+   * shared Bun Worker so a real-time audio clock on the caller's thread never
+   * stalls; `inline` runs it on the calling thread.
+   */
+  thread?: "worker" | "inline";
 }): Promise<RenderedTransition> {
   const sampleRate = params.sampleRate ?? DEFAULT_SAMPLE_RATE;
   const schedule = transitionSchedule(params.plan);
@@ -106,11 +113,11 @@ export async function renderTransition(params: {
       tempo: rateB,
     }),
   ]);
-  const pcm = renderTransitionPcm(params.plan, a, b, {
-    sampleRate,
-    gainA: params.gainA,
-    gainB: params.gainB,
-  });
+  const options = { sampleRate, gainA: params.gainA, gainB: params.gainB };
+  const pcm =
+    params.thread === "inline"
+      ? renderTransitionPcm(params.plan, a, b, options)
+      : await renderTransitionPcmOffThread(params.plan, a, b, options);
   return { pcm, sampleRate, schedule };
 }
 

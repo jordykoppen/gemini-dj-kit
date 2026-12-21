@@ -8,17 +8,17 @@ import type {
   LiveMixIntroCue,
   LiveMixScores,
   MixStyle,
-} from "../gd2/types.ts";
+} from "../gd2/types.js";
 import {
   camelotDistance,
   clampNumber,
   computeBpmMatchRates,
   getEffectiveBpmDiffRatio,
   roundTo,
-} from "./math.ts";
-import { buildMixNote, mapReverbAndFilter } from "./outro.ts";
-import type { DjTrack, LiveMixPlan } from "./types.ts";
-import { analyzeWaveformEdge } from "./waveform.ts";
+} from "./math.js";
+import { buildMixNote, mapReverbAndFilter } from "./outro.js";
+import type { DjTrack, LiveMixPlan } from "./types.js";
+import { analyzeWaveformEdge } from "./waveform.js";
 
 export const LIVE_MIX_ENTRY_DELAY_SEC: Record<LiveMixEntryTiming, number> = {
   immediate: 0.0,

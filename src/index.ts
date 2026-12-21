@@ -7,8 +7,8 @@
  *   render  - offline transition renderer that executes a plan to PCM
  *   dj      - GeminiDj: clips -> Decision 2 -> plan, with DSP fallback
  */
-export * from "./gd2/index.ts";
-export * from "./plan/index.ts";
-export * from "./audio/index.ts";
-export * from "./render/index.ts";
-export * from "./dj.ts";
+export * from "./gd2/index.js";
+export * from "./plan/index.js";
+export * from "./audio/index.js";
+export * from "./render/index.js";
+export * from "./dj.js";

@@ -11,7 +11,7 @@ import {
   type LiveMixScores,
   type OutroMixScores,
   outroPlanFromJudgment,
-} from "../src/index.ts";
+} from "../src/index.js";
 
 const A: DjTrack = { id: "a", title: "A", artist: "X", durationSec: 240, bpm: 124, camelotKey: "8A", lufs: -9 };
 const B: DjTrack = { id: "b", title: "B", artist: "Y", durationSec: 200, bpm: 126, camelotKey: "9A", lufs: -10 };
